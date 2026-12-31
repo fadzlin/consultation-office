@@ -15,9 +15,11 @@ the Christmas market, and reach the Consultation Office door.
 The starter kit's sample maps can be deleted.
 
 ## Edit in Tiled
-Layers: start, collisions, ground, floorLayer (music area), above (drawn over the avatar).
+Layers: start, collisions, ground, twinkle-*, floorLayer (empty, needed by WorkAdventure), above, above-twinkle-*.
+Keep each twinkle layer under 500 filled tiles. Bigger animated layers draw wrong
+pictures in the current WorkAdventure.
 The collisions layer uses a transparent tile, so it looks empty in Tiled.
 
 ## Not done yet
 There is no room behind the office door. Nothing happens there for now.
-The map has not been opened in a live WorkAdventure room.
+The twinkle fix was checked in the same graphics engine, not yet in a live room.
