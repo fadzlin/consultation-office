@@ -1,7 +1,9 @@
-# Winter street: WorkAdventure map (58 x 25 tiles)
+# Winter street and consultation office: WorkAdventure maps
 
-Students start on the Metro Station stairs, walk east along the lit pavement, can visit
-the Christmas market, and reach the Consultation Office door.
+- winter-street.tmj (58 x 25 tiles): students start on the Metro Station stairs, walk east along the lit
+  pavement, can visit the Christmas market, and reach the Consultation Office door.
+- office.tmj (26 x 17 tiles): walking into that door brings them here, in front of the lift.
+  Walking down off the bottom edge takes them back to the street.
 
 ## Put it on GitHub Pages
 1. Open https://github.com/workadventure/map-starter-kit, press "Use this template" and
@@ -15,7 +17,8 @@ the Christmas market, and reach the Consultation Office door.
 The starter kit's sample maps can be deleted.
 
 ## Edit in Tiled
-Layers: start, collisions, ground, twinkle-*, floorLayer (empty, needed by WorkAdventure), above, above-twinkle-*.
+Street layers: start, from-office, enter-office, collisions, ground, twinkle-*, floorLayer, above, above-twinkle-*.
+Office layers: start, from-street, exit-street, collisions, ground, window, barista, floorLayer.
 Keep each twinkle layer under 500 filled tiles. Bigger animated layers draw wrong
 pictures in the current WorkAdventure.
 The collisions layer uses a transparent tile, so it looks empty in Tiled.
@@ -24,6 +27,29 @@ The collisions layer uses a transparent tile, so it looks empty in Tiled.
 The music-box tune (public/musicbox-market.mp3, composed for this map) starts when an avatar
 steps into the Christmas market and stops on leaving. It is the marketMusic area.
 
-## Not done yet
-There is no room behind the office door. Nothing happens there for now.
-The twinkle fix was checked in the same graphics engine, not yet in a live room.
+## Wind
+src/winter.ts plays one of five soft gusts (public/wind-gust-1.mp3 to 5, synthesised for this map)
+every 30 to 60 seconds, each at its own loudness and pitch, and hushes while you are in a
+conversation bubble. Change VOLUME_MIN, VOLUME_MAX, QUIET_MIN and QUIET_MAX at the top of that file.
+
+## The office
+- Consultation room (left) and group room (right): step inside and press SPACE to join that room's video call.
+  Leaving the room leaves the call.
+- Waiting nook (bottom right): a silent zone, so no conversation bubbles there.
+- Anywhere else, walking up to someone starts a normal bubble, which can be locked for privacy.
+- The video rooms are not password protected.
+- The window has falling snow, a sparkling Tokyo Tower, twinkling stars and blinking red roof lights.
+
+## Coffee corner
+public/coffee-bar.mp3 (grinder, tamping, espresso machine, steam wand and cups, synthesised for this map) plays
+while an avatar is around the counter. It is the coffeeSound area. Change audioVolume there to make it louder or softer.
+
+The barista is part of the map (animated tiles), on a 19 second loop: grinds, brews, carries the cup along the bar,
+sets it on the side counter and walks back. The sound does not follow the movements step by step.
+
+## People in the office
+Megat waits by the window: he watches the view, glances towards the lift, then turns round and taps his foot.
+Sham stands by the counter with his coffee and takes a sip now and then. Both are part of the map (same layer as the barista).
+
+## Not tested yet
+The doors, rooms and animations have not been tried in a live WorkAdventure room.
