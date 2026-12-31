@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music box</title>
+<style>
+ html,body{height:100%;margin:0;background:#14203c;color:#ffeac0;font:16px system-ui,sans-serif}
+ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;box-sizing:border-box;text-align:center}
+ h1{font-size:20px;margin:0}
+ svg{width:180px;max-width:70%}
+ #crank{transform-origin:150px 90px;transform-box:view-box}
+ .on #crank{animation:turn 1.4s linear infinite}
+ @keyframes turn{to{transform:rotate(360deg)}}
+ button{font:inherit;padding:10px 20px;border:2px solid #ffd27a;border-radius:8px;background:#8f2f3a;color:#fff;cursor:pointer}
+ label{font-size:13px}
+</style></head>
+<body><main id="box">
+ <h1>Winter music box</h1>
+ <svg viewBox="0 0 180 150" aria-hidden="true">
+  <rect x="25" y="60" width="110" height="70" rx="6" fill="#8a5530" stroke="#ffd27a" stroke-width="4"/>
+  <rect x="38" y="72" width="84" height="26" rx="4" fill="#3a2417"/>
+  <g fill="#ffd27a"><circle cx="48" cy="80" r="3"/><circle cx="62" cy="90" r="3"/><circle cx="76" cy="78" r="3"/><circle cx="90" cy="86" r="3"/><circle cx="104" cy="81" r="3"/></g>
+  <rect x="135" y="86" width="15" height="8" fill="#c9ccd6"/>
+  <g id="crank"><rect x="147" y="62" width="6" height="31" fill="#c9ccd6"/><circle cx="150" cy="60" r="9" fill="#d9525f"/></g>
+ </svg>
+ <button id="play" type="button">Turn the crank</button>
+ <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+</main>
+<script>
+const b=document.getElementById('play'),v=document.getElementById('vol'),box=document.getElementById('box');
+const LOOP_START=1, LOOP_END=35.56;           // seconds; must match musicbox.py
+const file=fetch('musicbox.wav').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();});
+let ctx,gain,buffer,source=null,busy=false;
+v.oninput=()=>{if(gain)gain.gain.value=+v.value;};
+function show(on){box.classList.toggle('on',on);b.textContent=on?'Stop':'Turn the crank';}
+b.onclick=async()=>{
+ if(busy)return;
+ if(source){source.stop();source=null;show(false);return;}
+ busy=true;
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination);}
+  await ctx.resume();
+  if(!buffer)buffer=await ctx.decodeAudioData((await file).slice(0));
+  gain.gain.value=+v.value;
+  source=ctx.createBufferSource(); source.buffer=buffer; source.loop=true;
+  source.loopStart=LOOP_START; source.loopEnd=LOOP_END;
+  source.connect(gain); source.start(0,LOOP_START); show(true);
+ }catch(e){b.textContent='Could not play. Try again';}
+ busy=false;
+};
+</script></body></html>
