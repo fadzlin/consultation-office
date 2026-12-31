@@ -20,9 +20,9 @@ Keep each twinkle layer under 500 filled tiles. Bigger animated layers draw wron
 pictures in the current WorkAdventure.
 The collisions layer uses a transparent tile, so it looks empty in Tiled.
 
-## Music box
-In the Christmas market, press SPACE to open it, then "Turn the crank". Walking out of the
-market closes it. The tune (public/musicbox.wav) was composed for this map.
+## Music
+The music-box tune (public/musicbox-market.mp3, composed for this map) starts when an avatar
+steps into the Christmas market and stops on leaving. It is the marketMusic area.
 
 ## Not done yet
 There is no room behind the office door. Nothing happens there for now.
