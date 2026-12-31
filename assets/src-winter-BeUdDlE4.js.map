@@ -1,1 +1,0 @@
-{"version":3,"file":"src-winter-BeUdDlE4.js","sources":["../../src/winter.ts"],"sourcesContent":["/// <reference types=\"@workadventure/iframe-api-typings\" />\n\n// Map script. Add interactions (such as the future office door) here.\nWA.onInit().catch((e) => console.error(e));\n\nexport {};\n"],"names":["e"],"mappings":"AAGA,GAAG,OAAA,EAAS,MAAOA,GAAM,QAAQ,MAAMA,CAAC,CAAC"}
