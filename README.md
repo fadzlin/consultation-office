@@ -33,11 +33,9 @@ every 30 to 60 seconds, each at its own loudness and pitch, and hushes while you
 conversation bubble. Change VOLUME_MIN, VOLUME_MAX, QUIET_MIN and QUIET_MAX at the top of that file.
 
 ## The office
-- Consultation room (left) and group room (right): step inside and press SPACE to join that room's video call.
-  Leaving the room leaves the call.
+- No video rooms. To talk, walk up to someone to start a bubble. Lock the bubble for a private consultation,
+  as people standing nearby (even across a glass wall) can otherwise join.
 - Waiting nook (bottom right): a silent zone, so no conversation bubbles there.
-- Anywhere else, walking up to someone starts a normal bubble, which can be locked for privacy.
-- The video rooms are not password protected.
 - The window has falling snow, a sparkling Tokyo Tower, twinkling stars and blinking red roof lights.
 
 ## Coffee corner
@@ -50,6 +48,11 @@ sets it on the side counter and walks back. The sound does not follow the moveme
 ## People in the office
 Megat waits by the window: he watches the view, glances towards the lift, then turns round and taps his foot.
 Sham stands by the counter with his coffee and takes a sip now and then. Both are part of the map (same layer as the barista).
+Daozhi reads on the left lounge sofa, then shuts his book to drink his coffee.
+
+## Reception and lift
+The receptionist (part of the map) sits typing, his face lit by the monitor. src/office.ts plays public/lift-ding.mp3
+when someone arrives at or steps up to the lift; change VOLUME there to make it louder or softer.
 
 ## Not tested yet
-The doors, rooms and animations have not been tried in a live WorkAdventure room.
+The lift chime, the receptionist and the lift exit have not been checked in a live WorkAdventure room.
