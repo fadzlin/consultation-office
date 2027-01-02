@@ -1,0 +1,2 @@
+WA.onInit().then(async()=>{const e=WA.sound.loadSound(new URL("lift-ding.mp3",WA.room.mapURL).toString());let o=0;const n=()=>{Date.now()-o<5e3||(o=Date.now(),e.play({volume:.35,loop:!1,rate:1,detune:0,delay:0,seek:0,mute:!1}))};WA.room.area.onEnter("liftDing").subscribe(n);const{x:t,y:a}=await WA.player.getPosition();t>=480&&t<640&&a>=448&&a<512&&n()}).catch(e=>console.error(e));
+//# sourceMappingURL=src-office-Dt188Wd1.js.map
