@@ -3,7 +3,7 @@
 - winter-street.tmj (58 x 25 tiles): students start on the Metro Station stairs, walk east along the lit
   pavement, can visit the Christmas market, and reach the Consultation Office door.
 - office.tmj (26 x 17 tiles): walking into that door brings them here, in front of the lift.
-  Walking down off the bottom edge takes them back to the street.
+  Walking up into the lift door takes them back to the street.
 
 ## Put it on GitHub Pages
 1. Open https://github.com/workadventure/map-starter-kit, press "Use this template" and
