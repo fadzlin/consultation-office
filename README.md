@@ -48,7 +48,8 @@ sets it on the side counter and walks back. The sound does not follow the moveme
 ## People in the office
 Megat waits by the window: he watches the view, glances towards the lift, then turns round and taps his foot.
 Sham stands by the counter with his coffee and takes a sip now and then. Both are part of the map (same layer as the barista).
-Daozhi reads on the left lounge sofa, then shuts his book to drink his coffee.
+Daozhi reads in an armchair in the waiting nook, then shuts his book to drink his coffee.
+Kanata checks in at the reception desk, glancing about while she waits.
 
 ## Reception and lift
 The receptionist (part of the map) sits typing, his face lit by the monitor. src/office.ts plays public/lift-ding.mp3
